@@ -1,22 +1,15 @@
 "use client"
 
-import { Checkbox } from "@/components/ui/checkbox"
+import { Todo } from "@/components/todos/components"
 import { useTodoStore } from "@/store/todo"
 
 export function ListTodos() {
   const todos = useTodoStore((state) => state.todos)
-  const toggleChecked = useTodoStore((state) => state.toggleCheck)
 
   return (
-    <ul>
+    <ul className="container grid">
       {todos.map((todo) => (
-        <div className="flex items-center gap-2" key={todo.id}>
-          <Checkbox
-            checked={todo.isChecked}
-            onCheckedChange={() => toggleChecked(todo.id)}
-          />
-          <li className="list-none">{todo.task}</li>
-        </div>
+        <Todo key={todo.id} todo={todo} />
       ))}
     </ul>
   )
