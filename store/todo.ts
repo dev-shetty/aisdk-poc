@@ -64,7 +64,6 @@ const useTodos = combine(initialValues, (set, get) => ({
   toggleCheck: (todoId: string, subTaskId?: string) => {
     set((state) => ({
       todos: state.todos.map((todo) => {
-        console.log(todoId, subTaskId)
         if (todo.id === todoId) {
           if (subTaskId) {
             return {
